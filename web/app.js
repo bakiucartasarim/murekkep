@@ -1,7 +1,8 @@
 'use strict';
 // Mürekkep — okuyucu arayüzü. Swift tarafı dosyaları ink:// üzerinden sunar.
 
-const BASE = 'ink://app/';
+// Mac/Windows/Linux: ink://app/. Android: WebView özel şema desteklemez; sayfa https://ink.local/ adresinden sunulur.
+const BASE = location.protocol === 'ink:' ? 'ink://app/' : location.origin + '/';
 const XHTML = 'http://www.w3.org/1999/xhtml';
 const $ = s => document.querySelector(s);
 const api = (cmd, args = {}) => window.webkit.messageHandlers.app.postMessage({ cmd, ...args });
