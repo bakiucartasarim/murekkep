@@ -1,0 +1,37 @@
+/* Mürekkep — Android'e özgü yerleşim. index.html'de app.css ve eklenti stillerinden sonra yüklenir (MainActivity.serve).
+   Masaüstü stillerini yalnızca telefon genişliğinde ezer; ortak web/ dosyalarına dokunmaz. */
+
+/* Okuyucu üst menüsü: Mac'in pencere düğmeleri için ayrılan 82 px sol boşluk telefonda yok.
+   Düğmeler sığmazsa menü yatay kayar (Aa her zaman erişilebilir kalsın). */
+#bar { padding: 0; gap: 0; justify-content: flex-start; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+#bar::-webkit-scrollbar { display: none; }
+#bar > *, #bar .tools > * { flex-shrink: 0; }   /* taşarsa küçülüp kesilmesin, kaysın (ortalı taşma soldan erişilemez) */
+#bar button { min-width: 38px; height: 40px; padding: 0; }   /* parmak için ~40 px dokunma alanı */
+#bar .tools { gap: 2px; margin-left: auto; }
+/* Sesli okuma Android'de henüz yok (sonraki aşama: TextToSpeech): düğme hata vermesin diye gizli. */
+#bar #btn-speak { display: none; }
+
+/* Dokunmatikte üzerine gelme (hover) yok: basılı kalan gri arka plan "takılı" görünmesin. */
+@media (hover: none) {
+  #bar button:hover { background: transparent; }
+}
+
+@media (max-width: 600px) {
+  /* #bar ön eki şart: app.css'teki "#bar button { display: inline-flex }" tek kimlikli seçiciyi ezer. */
+  #bar #bar-title { display: none; }            /* kitap adı zaten durum satırında */
+  #bar #btn-two, #bar .sep { display: none; }   /* çift sayfa dar ekranda anlamsız */
+  #bar #btn-lib span { display: none; }         /* yalnızca geri oku; Android geri tuşu da rafa döner */
+  #bar #btn-lib.txt { padding: 0; }
+
+  /* Raf: "Okumaya devam et" kartı */
+  #hero { gap: 18px; align-items: flex-start; padding: 24px 0; }
+  #hero .cover { height: 174px; width: 116px; flex-shrink: 0; font-size: 13px; }
+  .hero-info { flex: 1; }
+  .hero-info h2 { font-size: 21px; -webkit-line-clamp: 3; overflow-wrap: anywhere; }
+  .hero-info .author { font-size: 14px; }
+  .hero-bar { margin: 12px 0 6px; }
+  .hero-info button { margin-top: 12px; padding: 7px 12px; font-size: 14px; max-width: 100%; white-space: normal; }
+
+  #library { padding: 0 18px 48px; }
+  #lib-head { padding-top: 28px; }
+}

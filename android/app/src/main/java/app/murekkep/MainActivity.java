@@ -245,9 +245,12 @@ public class MainActivity extends Activity {
             return respond(404, null, "text/plain", false);
         }
         if (path.equals("index.html")) {
-            // Köprü app.js'ten önce yüklensin (Electron'da preload.js'in yaptığı iş).
+            // Köprü app.js'ten önce yüklensin (Electron'da preload.js'in yaptığı iş); telefon stili ve dokunma
+            // davranışı en sonda (app.css'i ve eklentileri ezebilsin, App hazır olsun).
             String html = new String(data, StandardCharsets.UTF_8);
             html = html.replaceFirst("<script ", "<script src=\"android-bridge.js\"></script>\n<script ");
+            html = html.replace("</head>", "<link rel=\"stylesheet\" href=\"android.css\">\n</head>");
+            html = html.replace("</body>", "<script src=\"android.js\"></script>\n</body>");
             data = html.getBytes(StandardCharsets.UTF_8);
         }
         String mime = MIMES.getOrDefault(Importer.extOf(path), "application/octet-stream");
